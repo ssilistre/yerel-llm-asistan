@@ -39,6 +39,7 @@ GONDERILECEKLER = [
     "main.py",
     "demo_konusmalar.py",
     "build_static.py",
+    "push_to_hf.py",
     "app.py",
 ]
 
