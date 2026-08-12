@@ -1,9 +1,10 @@
 # Ödev 5.1 — Teslim
 
-## 🔗 Link
+## 🔗 Linkler
 
-**https://huggingface.co/spaces/ssilistre/yerel-llm-asistan**
+**GitHub (asıl teslim):** https://github.com/unkownpr/yerel-llm-asistan
 
+**Hugging Face Space (vitrin):** https://huggingface.co/spaces/ssilistre/yerel-llm-asistan
 Doğrudan sayfa: https://ssilistre-yerel-llm-asistan.static.hf.space
 
 ---
@@ -11,7 +12,8 @@ Doğrudan sayfa: https://ssilistre-yerel-llm-asistan.static.hf.space
 ## 📝 Teslim Notu (paylaşım için kısa metin)
 
 > **Ödev 5.1 — Yerel LLM Asistanı**
-> https://huggingface.co/spaces/ssilistre/yerel-llm-asistan
+> **Repo:** https://github.com/unkownpr/yerel-llm-asistan
+> **Canlı vitrin:** https://huggingface.co/spaces/ssilistre/yerel-llm-asistan
 >
 > **Senaryo:** Genel amaçlı asistan. Dar bir dikeye sıkışmak yerine günlük kullanımda gerçekten ihtiyaç duyulan yetenekleri tek terminal arayüzünde topladım. Asistanı ayıran şey **kalıcı hafıza**: çoğu asistan oturum kapanınca her şeyi unutur, bu asistan kullanıcıyla ilgili bilgileri SQLite'a yazıp sonraki oturumda geri çağırıyor (`save_note` / `recall_notes`).
 >
@@ -32,10 +34,11 @@ Doğrudan sayfa: https://ssilistre-yerel-llm-asistan.static.hf.space
 
 ---
 
-## ⚠️ Not: Neden Hugging Face, neden canlı demo yok?
+## ⚠️ Not: Neden hem GitHub hem Hugging Face, neden canlı demo yok?
 
-- **Ödev metni GitHub reposu istiyor.** Bu teslim Hugging Face Space'e yapıldı. GitHub'a da push edilmesi gerekiyorsa proje klasörü aynen kullanılabilir (`.gitignore` hazır: `.venv/`, `memory.db`, `__pycache__/` hariç tutuluyor).
+- **Asıl teslim GitHub reposu** (ödev metninin istediği biçim). Hugging Face Space ise projenin tarayıcıdan gezilebilir vitrini: dokümantasyon, örnek konuşmalar ve kaynak kodun tamamı sekmeli tek sayfada.
 - **Canlı sohbet yok, çünkü ödevin şartı modelin yerel çalışması.** HF'nin ücretsiz donanımında 8B model barındırılamıyor; ayrıca Gradio Space açmak artık PRO abonelik istiyor (`402 Payment Required`). Bu yüzden **Static Space** kullanıldı: `build_static.py`, README + örnek konuşmalar + kaynak kodun tamamını tek bir bağımsız `index.html`'e gömüyor. Sayfa sekmeli, JS bağımlılığı yok.
+- **README ikiye ayrılmadı ama başlığı ayrıldı.** HF Space ayarlarını README'nin YAML başlığından okur; GitHub aynı başlığı sayfanın tepesinde metadata tablosu olarak gösteriyordu. Çözüm: repodaki README YAML'sız, başlık `hf_header.yaml`'da; `push_to_hf.py` yüklerken ikisini birleştiriyor.
 - **`app.py` repoda duruyor** — yerelde `python app.py` ile Gradio vitrini de açılabiliyor, ama Space static olarak yayında.
 
 ---
@@ -51,6 +54,8 @@ Doğrudan sayfa: https://ssilistre-yerel-llm-asistan.static.hf.space
 | `main.py` | Terminal arayüzü (REPL + tek-soru modu) |
 | `demo_konusmalar.py` | Örnek konuşmaları gerçek oturumdan üretir |
 | `build_static.py` | HF Static Space için `index.html` derler |
+| `push_to_hf.py` | Space'e yükler; README'ye HF YAML başlığını ekleyerek |
+| `hf_header.yaml` | HF Space ayarları — GitHub README'sini kirletmesin diye ayrı |
 | `app.py` | Yerel Gradio vitrini (opsiyonel) |
 | `ornek_konusmalar.md` | Üretilmiş örnek oturum çıktıları |
 | `README.md` | Proje dokümantasyonu (HF YAML başlığı dahil) |
