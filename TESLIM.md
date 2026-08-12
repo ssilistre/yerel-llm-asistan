@@ -58,7 +58,7 @@ Doğrudan sayfa: https://ssilistre-yerel-llm-asistan.static.hf.space
 | `hf_header.yaml` | HF Space ayarları — GitHub README'sini kirletmesin diye ayrı |
 | `app.py` | Yerel Gradio vitrini (opsiyonel) |
 | `ornek_konusmalar.md` | Üretilmiş örnek oturum çıktıları |
-| `README.md` | Proje dokümantasyonu (HF YAML başlığı dahil) |
+| `README.md` | Proje dokümantasyonu (YAML başlığı ayrı dosyada) |
 
 ## 🚀 Yerelde çalıştırma
 
